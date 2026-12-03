@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        body {
+            background-color: bisque;
+            font-family:'Courier New', Courier, monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <%- include('./partials/nav') %>
+
+    <h1>We are rendering an ejs page</h1>
+    <a href="/about">About</a>
+
+    <h2><%= banana %>, <%= player.name %></h2>
+
+    <ul>
+        <% inventory.forEach((item, index) => { %>
+            <li>
+               <a href="/<%= index %>"><%= item.name %></a> 
+            </li>
+        <% }) %>     
+    </ul>
+
+    <% if (true) { %>
+       <p> This shows up! </p>
+    <% } else { %>
+       <p> Something else! </p>
+    <% } %>
+
+    <% let username = 'nabila' %>
+    <p>Welcome, <%= username %>!</p>
+
+    <ul>
+        <li><%= username %></li>
+        <li><%= username %></li>
+        <li><%= username %></li>
+    </ul>
+
+    <% let showMessage = false %>
+
+    <% if (showMessage === true) { %>
+        <p>This is a dynamic message!</p>
+    <% } %>
+
+    <% let favoriteNumber = 7 %>
+
+    <p>My favorite number is <%= favoriteNumber %>.</p>
+
+
+
+    <br>
+    <br>
+
+</body>
+</html>
